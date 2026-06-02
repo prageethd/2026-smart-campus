@@ -1,0 +1,188 @@
+/* Admin Governance Shared Styling */
+.admin-dashboard-view {
+    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Hero Section */
+.admin-hero-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 12px;
+    border-bottom: 2px solid rgba(226, 232, 240, 0.5);
+    margin-bottom: 8px;
+}
+
+.admin-welcome-text h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: -0.04em;
+    margin-bottom: 8px;
+}
+
+.admin-welcome-text h1 span {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.admin-welcome-text p {
+    color: #64748b;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+/* Elite Table Base */
+.elite-admin-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    margin-top: -12px;
+}
+
+.elite-admin-table th {
+    padding: 16px 24px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.elite-admin-table tbody tr {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    transition: all 0.3s ease;
+    border-radius: 20px;
+}
+
+.elite-admin-table tbody tr:hover {
+    transform: scale(1.005) translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+    z-index: 10;
+}
+
+.elite-admin-table td {
+    padding: 20px 24px;
+    vertical-align: middle;
+}
+
+/* Status Indicators */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.status-indicator .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #cbd5e1;
+}
+
+.status-indicator.online { color: #10b981; }
+.status-indicator.online .dot { background: #10b981; }
+.status-indicator.offline { color: #94a3b8; }
+
+.status-indicator small {
+    font-weight: 500;
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+/* Premium Buttons */
+.btn-primary-elite {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.15);
+}
+
+.btn-primary-elite:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.25);
+}
+
+.btn-icon-table {
+    background: #f1f5f9;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+/* Governance Tags (Logs/Type) */
+.type-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.type-tag.security { background: #fee2e2; color: #ef4444; }
+.type-tag.system { background: #e0e7ff; color: #6366f1; }
+.type-tag.access { background: #f0fdf4; color: #16a34a; }
+
+/* Log Outcomes */
+.outcome-chip {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+}
+
+.outcome-chip.success, .outcome-chip.stable, .outcome-chip.complete {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.outcome-chip.blocked {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* Base Animations & Fixes */
+@keyframes pulseIcon {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

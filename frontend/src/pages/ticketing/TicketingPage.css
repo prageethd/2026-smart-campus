@@ -1,0 +1,577 @@
+/* TicketingPage.css — all rules scoped under .ticketing-page or .tk- prefix */
+
+.ticketing-page {
+    padding-top: 100px;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+.ticketing-page .tk-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    padding: 60px 40px 80px;
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.ticketing-page .tk-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(99,102,241,0.15) 0%, transparent 70%);
+    pointer-events: none;
+}
+.ticketing-page .tk-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+.ticketing-page .tk-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(8px);
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: #818cf8;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+.ticketing-page .tk-hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+    letter-spacing: -0.04em;
+}
+.ticketing-page .tk-hero-content h1 span { color: #6366f1; }
+.ticketing-page .tk-hero-content p { font-size: 1.1rem; color: #94a3b8; line-height: 1.6; }
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+.ticketing-page .tk-container {
+    max-width: 1400px;
+    margin: 40px auto 80px;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    position: relative;
+    z-index: 10;
+    align-items: start;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────── */
+.ticketing-page .tk-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.ticketing-page .tk-support-card {
+    padding: 28px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s ease;
+}
+.ticketing-page .tk-support-card:hover { transform: translateY(-4px); }
+.ticketing-page .tk-support-card.platinum {
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+.ticketing-page .tk-support-card.platinum .tk-card-icon { color: #6366f1; }
+.ticketing-page .tk-support-card.glass {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+.ticketing-page .tk-support-card.glass .tk-card-icon { color: #94a3b8; }
+.ticketing-page .tk-support-card h3 { font-size: 1.1rem; font-weight: 800; }
+.ticketing-page .tk-support-card p { font-size: 0.88rem; color: #94a3b8; line-height: 1.5; margin: 0; }
+
+.ticketing-page .tk-btn-create {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s;
+}
+.ticketing-page .tk-btn-create:hover { background: #4f46e5; }
+
+.ticketing-page .tk-view-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-bottom: 6px;
+    transition: all 0.2s;
+}
+.ticketing-page .tk-view-btn:hover,
+.ticketing-page .tk-view-btn.active {
+    background: #eef2ff;
+    color: #6366f1;
+    border-color: #c7d2fe;
+}
+
+/* ── Main panel ────────────────────────────────────────────────────────── */
+.ticketing-page .tk-main {
+    background: white;
+    border-radius: 28px;
+    padding: 36px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+    border: 1px solid #e2e8f0;
+}
+.ticketing-page .tk-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.ticketing-page .tk-section-header h2 { font-size: 1.6rem; font-weight: 900; color: #0f172a; }
+.ticketing-page .tk-section-header h2 span { color: #6366f1; }
+.ticketing-page .tk-count {
+    background: #eef2ff;
+    color: #6366f1;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 800;
+}
+.ticketing-page .tk-filter-select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    background: white;
+    cursor: pointer;
+}
+.ticketing-page .tk-refresh-btn {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    color: #6366f1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.2s;
+}
+.ticketing-page .tk-refresh-btn:hover { background: #eef2ff; }
+
+/* ── Ticket cards ──────────────────────────────────────────────────────── */
+.ticketing-page .tk-list { display: flex; flex-direction: column; gap: 20px; }
+
+.ticketing-page .tk-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 22px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.ticketing-page .tk-card:hover {
+    background: white;
+    border-color: #6366f1;
+    transform: translateX(6px);
+    box-shadow: 0 8px 24px rgba(99,102,241,0.08);
+}
+.ticketing-page .tk-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.ticketing-page .tk-card-id-section { display: flex; align-items: center; gap: 10px; }
+.ticketing-page .tk-card-id { font-size: 0.82rem; font-weight: 800; color: #1e293b; letter-spacing: 0.05em; }
+
+.ticketing-page .tk-priority {
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.ticketing-page .tk-priority.low      { background: #ecfdf5; color: #10b981; }
+.ticketing-page .tk-priority.medium   { background: #fef3c7; color: #d97706; }
+.ticketing-page .tk-priority.high     { background: #fee2e2; color: #ef4444; }
+.ticketing-page .tk-priority.critical { background: #fce7f3; color: #be185d; }
+
+.ticketing-page .tk-status {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.ticketing-page .tk-status.open        { background: #eef2ff; color: #6366f1; border: 1px solid #c7d2fe; }
+.ticketing-page .tk-status.in-progress { background: #fefce8; color: #ca8a04; border: 1px solid #fef08a; }
+.ticketing-page .tk-status.resolved    { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.ticketing-page .tk-status.closed      { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.ticketing-page .tk-status.rejected    { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+.ticketing-page .tk-card-body h3 { font-size: 1.1rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+.ticketing-page .tk-card-body p  { font-size: 0.9rem; color: #64748b; line-height: 1.6; margin-bottom: 16px; }
+
+.ticketing-page .tk-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px dashed #e2e8f0;
+}
+.ticketing-page .tk-footer-info { display: flex; gap: 16px; flex-wrap: wrap; }
+.ticketing-page .tk-info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+.ticketing-page .tk-btn-details {
+    padding: 8px 18px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    color: #64748b;
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+.ticketing-page .tk-btn-details:hover { color: #6366f1; border-color: #6366f1; }
+
+.ticketing-page .tk-delete-btn {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid #fee2e2;
+    background: #fef2f2;
+    color: #ef4444;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s;
+}
+.ticketing-page .tk-delete-btn:hover { background: #fee2e2; }
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+.ticketing-page .tk-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 80px 40px;
+    color: #94a3b8;
+    text-align: center;
+}
+.ticketing-page .tk-empty p { font-size: 1rem; font-weight: 600; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.ticketing-page .tk-btn-primary {
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.ticketing-page .tk-btn-primary:hover { background: #4f46e5; }
+.ticketing-page .tk-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.ticketing-page .tk-btn-secondary {
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: white;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.ticketing-page .tk-btn-secondary:hover { border-color: #6366f1; color: #6366f1; }
+.ticketing-page .tk-btn-sm { padding: 6px 14px; font-size: 0.8rem; border-radius: 8px; }
+
+/* ── Modal overlay ─────────────────────────────────────────────────────── */
+.tk-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.tk-modal {
+    background: white;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+}
+.tk-modal.tk-modal-wide { max-width: 980px; }
+
+.tk-modal .tk-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid #f1f5f9;
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 2;
+    border-radius: 24px 24px 0 0;
+}
+.tk-modal .tk-modal-header h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+.tk-modal .tk-modal-id {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #6366f1;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 4px;
+}
+.tk-modal .tk-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+.tk-modal .tk-modal-close:hover { background: #f1f5f9; color: #0f172a; }
+
+/* Create form */
+.tk-modal .tk-modal-form { padding: 20px 28px 28px; }
+.tk-modal .tk-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.tk-modal .tk-form-group { display: flex; flex-direction: column; gap: 5px; }
+.tk-modal .tk-form-group.tk-full { grid-column: 1 / -1; }
+.tk-modal .tk-form-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.tk-modal .tk-form-group input,
+.tk-modal .tk-form-group select,
+.tk-modal .tk-form-group textarea {
+    padding: 10px 13px;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.88rem;
+    color: #0f172a;
+    background: #f8fafc;
+    transition: border 0.2s;
+    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+}
+.tk-modal .tk-form-group input:focus,
+.tk-modal .tk-form-group select:focus,
+.tk-modal .tk-form-group textarea:focus { outline: none; border-color: #6366f1; background: white; }
+.tk-modal .tk-file-hint { font-size: 0.78rem; color: #6366f1; font-weight: 600; margin-top: 4px; }
+.tk-modal .tk-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #f1f5f9;
+}
+
+/* Detail modal layout */
+.tk-modal .tk-detail-body { display: grid; grid-template-columns: 1fr 280px; }
+.tk-modal .tk-detail-main { padding: 22px 28px; border-right: 1px solid #f1f5f9; overflow-y: auto; }
+.tk-modal .tk-detail-sidebar { padding: 20px; background: #f8fafc; border-radius: 0 0 24px 0; overflow-y: auto; }
+
+.tk-modal .tk-detail-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+.tk-modal .tk-category-tag {
+    padding: 4px 12px; border-radius: 6px; font-size: 0.68rem; font-weight: 800;
+    text-transform: uppercase; background: #f1f5f9; color: #475569; letter-spacing: 0.05em;
+}
+.tk-modal .tk-detail-desc { color: #475569; line-height: 1.7; margin-bottom: 18px; font-size: 0.93rem; }
+.tk-modal .tk-info-row { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 0.84rem; font-weight: 600; margin-bottom: 12px; }
+
+.tk-modal .tk-resolution-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.tk-modal .tk-resolution-box strong { color: #15803d; font-size: 0.75rem; text-transform: uppercase; }
+.tk-modal .tk-resolution-box p { color: #166534; margin: 6px 0 0; font-size: 0.88rem; }
+
+.tk-modal .tk-rejection-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+.tk-modal .tk-rejection-box strong { color: #dc2626; font-size: 0.75rem; text-transform: uppercase; }
+.tk-modal .tk-rejection-box p { color: #991b1b; margin: 6px 0 0; font-size: 0.88rem; }
+
+.tk-modal .tk-attachments { margin-bottom: 18px; }
+.tk-modal .tk-attachments strong { font-size: 0.82rem; color: #475569; display: block; margin-bottom: 8px; }
+.tk-modal .tk-attachment-list { display: flex; gap: 8px; flex-wrap: wrap; }
+.tk-modal .tk-attachment-link {
+    padding: 7px 13px; border-radius: 10px; background: #eef2ff; color: #6366f1;
+    font-size: 0.8rem; font-weight: 700; text-decoration: none; border: 1px solid #c7d2fe; transition: all 0.2s;
+}
+.tk-modal .tk-attachment-link:hover { background: #6366f1; color: white; }
+
+.tk-modal .tk-sla-box { background: #fefce8; border: 1px solid #fef08a; border-radius: 12px; padding: 14px; margin-bottom: 18px; }
+.tk-modal .tk-sla-box > strong { font-size: 0.75rem; color: #854d0e; text-transform: uppercase; display: block; margin-bottom: 10px; }
+.tk-modal .tk-sla-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tk-modal .tk-sla-grid div { display: flex; flex-direction: column; gap: 2px; }
+.tk-modal .tk-sla-grid span { font-size: 0.72rem; color: #92400e; }
+.tk-modal .tk-sla-grid strong { font-size: 0.9rem; color: #78350f; }
+
+.tk-modal .tk-comments-section { margin-top: 20px; border-top: 1px dashed #e2e8f0; padding-top: 18px; }
+.tk-modal .tk-comments-section h4 { font-size: 0.95rem; font-weight: 800; color: #0f172a; margin-bottom: 14px; }
+.tk-modal .tk-comment { background: #f8fafc; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid #e2e8f0; }
+.tk-modal .tk-comment-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.tk-modal .tk-comment-author { font-weight: 800; font-size: 0.83rem; color: #0f172a; }
+.tk-modal .tk-comment-role { font-size: 0.7rem; font-weight: 700; background: #eef2ff; color: #6366f1; padding: 2px 8px; border-radius: 6px; }
+.tk-modal .tk-comment-time { font-size: 0.72rem; color: #94a3b8; margin-left: auto; }
+.tk-modal .tk-comment-actions { display: flex; gap: 4px; }
+.tk-modal .tk-comment-actions button,
+.tk-modal .tk-comment-del-admin { background: none; border: none; cursor: pointer; color: #94a3b8; padding: 3px 5px; border-radius: 6px; display: flex; align-items: center; transition: color 0.2s; }
+.tk-modal .tk-comment-actions button:hover { color: #6366f1; }
+.tk-modal .tk-comment-del-admin:hover { color: #ef4444; }
+.tk-modal .tk-comment-content { font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0; }
+.tk-modal .tk-comment-edit textarea { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid #c7d2fe; font-family: inherit; font-size: 0.88rem; resize: vertical; box-sizing: border-box; }
+.tk-modal .tk-add-comment { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.tk-modal .tk-add-comment textarea { padding: 10px 13px; border-radius: 12px; border: 1px solid #e2e8f0; font-family: inherit; font-size: 0.88rem; resize: vertical; box-sizing: border-box; width: 100%; }
+.tk-modal .tk-add-comment textarea:focus { outline: none; border-color: #6366f1; }
+
+.tk-modal .tk-sidebar-card { background: white; border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
+.tk-modal .tk-sidebar-card h5 { font-size: 0.7rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+.tk-modal .tk-sidebar-card p { font-size: 0.88rem; color: #0f172a; font-weight: 600; margin: 0; }
+.tk-modal .tk-muted { color: #64748b; font-size: 0.8rem; font-weight: 500; margin-top: 3px; display: block; }
+.tk-modal .tk-timeline { display: flex; flex-direction: column; gap: 7px; }
+.tk-modal .tk-timeline div { display: flex; justify-content: space-between; align-items: center; }
+.tk-modal .tk-timeline span { font-size: 0.75rem; color: #94a3b8; }
+.tk-modal .tk-timeline strong { font-size: 0.8rem; color: #0f172a; }
+.tk-modal .tk-status-form { display: flex; flex-direction: column; gap: 8px; }
+.tk-modal .tk-status-form select,
+.tk-modal .tk-status-form textarea { padding: 8px 11px; border-radius: 10px; border: 1px solid #e2e8f0; font-size: 0.84rem; font-family: inherit; background: #f8fafc; box-sizing: border-box; width: 100%; }
+.tk-modal .tk-status-form select:focus,
+.tk-modal .tk-status-form textarea:focus { outline: none; border-color: #6366f1; }
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .ticketing-page .tk-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    .ticketing-page .tk-container { padding: 0 16px; margin-top: -40px; }
+    .ticketing-page .tk-hero-content h1 { font-size: 2.2rem; }
+    .ticketing-page .tk-main { padding: 20px; }
+    .tk-modal .tk-detail-body { grid-template-columns: 1fr; }
+    .tk-modal .tk-detail-sidebar { border-radius: 0 0 24px 24px; border-top: 1px solid #f1f5f9; }
+    .tk-modal .tk-form-row { grid-template-columns: 1fr; }
+    .tk-modal.tk-modal-wide { max-width: 100%; }
+    .ticketing-page .tk-section-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Comment reply styles ── */
+.tk-modal .tk-comment-reply {
+    margin-left: 20px;
+    border-left: 3px solid #c7d2fe;
+    background: #f8f9ff;
+}
+
+.tk-modal .tk-reply-quote {
+    font-size: 0.75rem;
+    color: #6366f1;
+    font-weight: 600;
+    margin-bottom: 4px;
+    padding: 3px 8px;
+    background: #eef2ff;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+.tk-modal .tk-comment-reply-btn {
+    background: none;
+    border: 1px solid #c7d2fe;
+    color: #6366f1;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: 6px;
+}
+.tk-modal .tk-comment-reply-btn:hover {
+    background: #eef2ff;
+}
+
+.tk-replying-to-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #4338ca;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+.tk-replying-to-banner button {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #6366f1;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0 4px;
+}
+.tk-replying-to-banner button:hover { color: #ef4444; }

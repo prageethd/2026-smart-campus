@@ -1,0 +1,242 @@
+/* DateTimePicker.css */
+.dtp-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dtp-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #1e293b;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    text-align: left;
+}
+
+.dtp-trigger:hover:not(.dtp-disabled) {
+    border-color: #6366f1;
+    background: white;
+}
+
+.dtp-trigger.dtp-open {
+    border-color: #6366f1;
+    background: white;
+}
+
+.dtp-trigger.dtp-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #f1f5f9;
+}
+
+.dtp-val { color: #1e293b; font-weight: 600; }
+.dtp-placeholder { color: #94a3b8; }
+.dtp-icon { font-size: 1rem; }
+
+/* Panel */
+.dtp-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 999;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+    width: 320px;
+    overflow: hidden;
+}
+
+/* Calendar */
+.dtp-calendar { padding: 16px; }
+
+.dtp-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.dtp-month-label {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: #0f172a;
+}
+
+.dtp-nav {
+    background: #f1f5f9;
+    border: none;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.dtp-nav:hover:not(:disabled) { background: #e2e8f0; }
+.dtp-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.dtp-day-names {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 6px;
+}
+
+.dtp-day-names span {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #94a3b8;
+    padding: 4px 0;
+    text-transform: uppercase;
+}
+
+.dtp-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.dtp-day {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: #1e293b;
+    transition: background 0.15s, color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dtp-day:hover:not(.dtp-past):not(.dtp-selected) {
+    background: #f0f4ff;
+    color: #6366f1;
+}
+
+.dtp-day.dtp-today {
+    background: #e0e7ff;
+    color: #4f46e5;
+    font-weight: 800;
+}
+
+.dtp-day.dtp-selected {
+    background: #6366f1;
+    color: white;
+    font-weight: 800;
+}
+
+/* Past dates — greyed out, not clickable */
+.dtp-day.dtp-past {
+    color: #cbd5e1;
+    cursor: not-allowed;
+    background: transparent;
+    text-decoration: line-through;
+}
+
+/* Time picker */
+.dtp-time {
+    border-top: 1px solid #f1f5f9;
+    padding: 12px 16px;
+}
+
+.dtp-time-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+}
+
+.dtp-time-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.dtp-time-col-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #94a3b8;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.dtp-time-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.dtp-time-btn {
+    padding: 6px 4px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #f8fafc;
+    color: #1e293b;
+    transition: background 0.15s;
+    text-align: center;
+}
+
+.dtp-time-btn:hover:not(.dtp-past):not(.dtp-selected) {
+    background: #e0e7ff;
+    color: #4f46e5;
+}
+
+.dtp-time-btn.dtp-selected {
+    background: #6366f1;
+    color: white;
+    font-weight: 800;
+}
+
+/* Past times — greyed, not clickable */
+.dtp-time-btn.dtp-past {
+    color: #cbd5e1;
+    cursor: not-allowed;
+    background: transparent;
+    text-decoration: line-through;
+}
+
+/* Footer */
+.dtp-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.dtp-done {
+    width: 100%;
+    padding: 10px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dtp-done:hover { background: #4f46e5; }

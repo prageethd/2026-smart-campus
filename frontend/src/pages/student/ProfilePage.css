@@ -1,0 +1,436 @@
+/* Full Edge-to-Edge Cinematic Dashboard */
+.profile-page-container.dashboard-expanded {
+    max-width: 1900px;
+    margin: 100px auto 40px;
+    padding: 0 80px;
+}
+
+@media (max-width: 1920px) {
+    .profile-page-container.dashboard-expanded {
+        padding: 0 40px;
+    }
+}
+
+/* Header Glance Section - Wide Cinematic View */
+.profile-header-glance {
+    background: white;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.05);
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.profile-banner {
+    height: 180px;
+    background: linear-gradient(135deg, #0a1128 0%, #1c2541 100%);
+    position: relative;
+}
+
+.profile-banner-actions {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.banner-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.banner-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.banner-action-btn.edit:hover {
+    background: rgba(99, 102, 241, 0.4);
+}
+
+.banner-action-btn.logout:hover {
+    background: rgba(71, 85, 105, 0.4);
+}
+
+.banner-action-btn.delete:hover {
+    background: rgba(239, 68, 68, 0.4);
+}
+
+.profile-avatar-wrapper {
+    margin-top: -60px;
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+}
+
+.profile-avatar-large {
+    width: 132px;
+    height: 132px;
+    background: #f8fafc;
+    border: 8px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #1c2541;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.profile-title-section {
+    padding: 24px 24px 48px;
+}
+
+.profile-title-section h1 {
+    font-size: 2.2rem;
+    margin: 0 0 8px;
+    color: #0d1b2a;
+    font-weight: 800;
+}
+
+.profile-subtitle {
+    font-size: 1.1rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Dashboard Split Layout */
+.dashboard-split {
+    display: grid;
+    grid-template-columns: minmax(800px, 1.2fr) 2fr;
+    gap: 60px;
+    align-items: start;
+}
+
+@media (max-width: 1500px) {
+    .dashboard-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.profile-left-column, .profile-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Card Styles */
+.profile-main-card, .status-card, .quick-stats-card, .bookings-card {
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    color: #334155;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Details Grid (Wide View) */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+@media (max-width: 576px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detail-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.item-icon {
+    width: 44px;
+    height: 44px;
+    background: #f1f5f9;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1e293b;
+    flex-shrink: 0;
+}
+
+.item-info label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94a3b8;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.item-info span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #1e293b;
+    word-break: break-all;
+    display: block;
+}
+
+/* Widescreen Booking Dashboard */
+.bookings-card.primary-view-card {
+    background: white;
+}
+
+.bookings-list.dashboard-view {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-item.widescreen {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px;
+    background: #f8fafc;
+    border-radius: 24px;
+    border: 1px solid #f1f5f9;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.booking-item.widescreen:hover {
+    background: white;
+    border-color: #6366f1;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(99, 102, 241, 0.08);
+}
+
+.booking-icon-shield {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
+}
+
+.booking-details-expanded {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.booking-main-info h4 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.booking-main-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.booking-side-info {
+    text-align: right;
+}
+
+.booking-status-tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.booking-status-tag.confirmed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.booking-status-tag.pending {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+.booking-status-tag.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.booking-status-tag.cancelled {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.bookings-loading {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.bookings-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: #94a3b8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.bookings-empty p {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.booking-window {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #6366f1;
+}
+
+.bookings-footer-expanded {
+    margin-top: 32px;
+}
+
+.btn-dashboard-action {
+    width: 100%;
+    padding: 20px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-dashboard-action:hover {
+    background: #1e293b;
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.3);
+}
+
+/* Status Badges */
+/* Status & Indicators */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-weight: 700;
+    width: 100%;
+    justify-content: center;
+}
+
+.status-badge.active {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #dcfce7;
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border-radius: 50%;
+    position: relative;
+}
+
+.pulse-dot::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border-radius: 50%;
+    border: 2px solid #22c55e;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+.no-shadow {
+    box-shadow: none !important;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-row label {
+    font-size: 0.95rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.stat-row span {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* ── Technician / Admin layout override ── */
+/* When ProfilePage is rendered inside a sidebar layout (no fixed top navbar),
+   remove the 100px top margin that was designed for the main navbar */
+.tech-main-card .profile-page-container.dashboard-expanded,
+.admin-main-card .profile-page-container.dashboard-expanded {
+    margin-top: 0;
+}
